@@ -1,5 +1,5 @@
 # Afritradehub frontend - Next.js 14
-FROM node:20-alpine
+FROM node:25-alpine
 
 WORKDIR /app
 
