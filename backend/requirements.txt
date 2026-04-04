@@ -15,7 +15,7 @@ GDAL>=3.4.0
 
 # Search
 elasticsearch==8.11.0
-django-elasticsearch-dsl==7.2.2
+django-elasticsearch-dsl==9.0
 
 # Redis & Celery
 redis==5.0.1
