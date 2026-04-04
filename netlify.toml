@@ -1,5 +1,6 @@
-# Netlify: Next.js app in /frontend (App Router)
-# https://docs.netlify.com/frameworks/next-js/overview/
+# Netlify: Next.js in /frontend
+# If Netlify UI has "Base directory" set, leave it EMPTY — only use [build.base] here.
+# (Setting both UI base + base below can break @netlify/plugin-nextjs with a double path.)
 
 [build]
   base = "frontend"
