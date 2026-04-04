@@ -1,10 +1,14 @@
-import { useParams, Link } from "react-router-dom";
+"use client";
+
+import { useParams } from "next/navigation";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import PageLayout from "@/components/layout/PageLayout";
+import PageLayout from "@/components/PageLayout";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ShoppingCart, Heart, Star, Sparkles, Quote, TrendingUp } from "lucide-react";
 import UseTemplateButton from "@/components/UseTemplateButton";
-import { beautyTemplates } from "@/data/beautyTemplates";
+import { beautyTemplates } from "@/lib/templates/data/beautyTemplates";
+import { toImageSrc } from "@/lib/utils";
 
 export default function BeautyTemplatePage() {
   const { slug } = useParams<{ slug: string }>();
@@ -48,7 +52,7 @@ export default function BeautyTemplatePage() {
       <section className="container -mt-10 relative z-10 mb-12">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }}
           className="rounded-2xl overflow-hidden shadow-2xl max-w-4xl mx-auto">
-          <img src={template.image} alt={template.name} className="w-full h-64 md:h-96 object-cover" />
+          <img src={toImageSrc(template.image)} alt={template.name} className="w-full h-64 md:h-96 object-cover" />
         </motion.div>
       </section>
 

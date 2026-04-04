@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import beyours from "@/public/templates/beauty/beyours-hero.jpg";
 import wonder from "@/public/templates/beauty/wonder-hero.jpg";
 import sleek from "@/public/templates/beauty/sleek-hero.jpg";
@@ -26,7 +27,7 @@ import aura from "@/public/templates/beauty/aura-hero.jpg";
 export type BeautyTemplate = {
   slug: string;
   name: string;
-  image: string;
+  image: string | StaticImageData;
   price: string;
   rating: string;
   tag: string;

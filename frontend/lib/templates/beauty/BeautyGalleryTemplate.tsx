@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
-import PageLayout from "@/components/layout/PageLayout";
+import PageLayout from "@/components/PageLayout";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Sparkles, ThumbsUp } from "lucide-react";
-import { beautyTemplates } from "@/data/beautyTemplates";
+import { beautyTemplates } from "@/lib/templates/data/beautyTemplates";
+import { toImageSrc } from "@/lib/utils";
 
 export default function BeautyGalleryTemplate() {
   return (
@@ -31,7 +32,7 @@ export default function BeautyGalleryTemplate() {
         <div className="container">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {beautyTemplates.map((t, i) => (
-              <Link key={t.slug} to={`/afrify/templates/beauty/${t.slug}`}>
+              <Link key={t.slug} href={`/afrify/templates/beauty/${t.slug}`}>
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   whileInView={{ opacity: 1, scale: 1 }}
@@ -40,7 +41,7 @@ export default function BeautyGalleryTemplate() {
                   className="group cursor-pointer"
                 >
                   <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4 border border-border bg-muted group-hover:shadow-lg transition-shadow duration-300">
-                    <img src={t.image} alt={t.name} className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300" />
+                    <img src={toImageSrc(t.image)} alt={t.name} className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300" />
                   </div>
                   <h3 className="font-bold text-lg">{t.name}</h3>
                   <p className="text-sm text-muted-foreground mb-1">{t.tagline}</p>

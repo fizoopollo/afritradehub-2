@@ -215,7 +215,9 @@ export default function OkinawaTemplate() {
               <h3 className="text-sm font-medium mb-1">{p.name}</h3>
               <div className="flex items-center gap-2">
                 <span className="text-sm font-semibold">{p.price}</span>
-                {"oldPrice" in p && p.oldPrice && <span className="text-xs line-through opacity-40">{(p as any).oldPrice}</span>}
+                {"oldPrice" in p && p.oldPrice ? (
+                  <span className="text-xs line-through opacity-40">{(p as { oldPrice?: string }).oldPrice}</span>
+                ) : null}
               </div>
             </motion.div>
           ))}

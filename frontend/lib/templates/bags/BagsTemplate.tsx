@@ -32,7 +32,7 @@ export default function BagsTemplate() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {templates.map((t, i) => (
-            <Link key={t.name} to={t.path}>
+            <Link key={t.name} href={t.path}>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}

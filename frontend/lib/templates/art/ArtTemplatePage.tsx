@@ -1,11 +1,14 @@
-﻿import { useParams, Link } from "react-router-dom";
+﻿"use client";
+
+import { useParams } from "next/navigation";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import PageLayout from "@/components/layout/PageLayout";
+import PageLayout from "@/components/PageLayout";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, Star, Palette, Frame, Eye, Image, Brush, Gem } from "lucide-react";
 import UseTemplateButton from "@/components/UseTemplateButton";
-import { getArtTemplateBySlug } from "@/data/artTemplates";
-import NotFound from "@/pages/NotFound";
+import { getArtTemplateBySlug } from "@/lib/templates/data/artTemplates";
+import { toImageSrc } from "@/lib/utils";
 
 const iconPool = [Palette, Frame, Eye, Image, Brush, Gem];
 
@@ -13,7 +16,18 @@ export default function ArtTemplatePage() {
   const { slug } = useParams<{ slug: string }>();
   const template = slug ? getArtTemplateBySlug(slug) : undefined;
 
-  if (!template) return <NotFound />;
+  if (!template) {
+    return (
+      <PageLayout>
+        <div className="container py-20 text-center">
+          <h1 className="text-2xl font-bold mb-4">Template not found</h1>
+          <Link href="/afrify/templates-store">
+            <Button variant="outline">Back to templates</Button>
+          </Link>
+        </div>
+      </PageLayout>
+    );
+  }
 
   return (
     <PageLayout>
@@ -46,7 +60,7 @@ export default function ArtTemplatePage() {
             </motion.div>
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.2 }}>
               <div className="relative rounded-3xl overflow-hidden">
-                <img src={template.image} alt={template.name} className="w-full h-full object-cover rounded-3xl" />
+                <img src={toImageSrc(template.image)} alt={template.name} className="w-full h-full object-cover rounded-3xl" />
                 <div className="absolute inset-0 bg-black/40 rounded-3xl" />
                 <div className="absolute inset-0 p-8 grid grid-cols-2 gap-4 items-end">
                   {template.stats.map((s) => (

@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import etch from "@/public/templates/art/etch.jpg";
 import brutalist from "@/public/templates/art/brutalist.jpg";
 import sunset from "@/public/templates/art/sunset.jpg";
@@ -39,7 +40,7 @@ import studio from "@/public/templates/art/studio.jpg";
 export type ArtTemplate = {
   slug: string;
   name: string;
-  image: string;
+  image: string | StaticImageData;
   price: string;
   rating: string;
   tag: string;
