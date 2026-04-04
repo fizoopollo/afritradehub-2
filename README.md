@@ -106,7 +106,7 @@ cd backend && python manage.py seed_data
 
 ## GitHub
 
-To publish this project on GitHub, create an empty repository and push from your machine. Step-by-step instructions: [docs/GITHUB_SETUP.md](docs/GITHUB_SETUP.md).
+`origin` is configured for a **new** repo: `fizoopollo/afritradehub-2`. Create that empty repo on GitHub, then push — see [docs/PUSH_NEW_REPO.md](docs/PUSH_NEW_REPO.md). General notes: [docs/GITHUB_SETUP.md](docs/GITHUB_SETUP.md).
 
 ## Documentation
 
